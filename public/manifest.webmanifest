@@ -1,0 +1,12 @@
+{
+  "name": "MiniTodoApp",
+  "short_name": "MiniTodo",
+  "description": "A minimal, local-first task manager.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

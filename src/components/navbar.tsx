@@ -1,59 +1,45 @@
 import { Moon, Sun } from 'lucide-react';
-import { useEffect } from 'react';
-import type { Theme } from '@/types.ts';
-import { useStyling } from '@/hooks/tasksHooks.ts';
+import { useLayoutEffect } from 'react';
+import { useStyling } from '@/hooks/tasksHooks';
 import { Setting } from './setting';
-import { Link } from 'react-router-dom'
-import ico from '@/assets/ico.svg'
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import ico from '@/assets/ico.svg';
 
 export default function Navbar(): React.ReactElement {
-    const { theme, setTheme } = useStyling()
-    
-    const handleThemeChange = (theme: Theme) => {
-        setTheme(theme)
-    }
+  const { theme, setTheme } = useStyling();
 
-    useEffect(() => {
-        const root = document.documentElement;
-        root.className = theme;
-        document.body.className ='text-lg'
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  }, [theme]);
 
-    }, [theme])
+  const label = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
 
-    return (
-        <div className="
-        bg-muted border-b-2 shadow-accent dark:shadow-accent-foreground
-        py-3 px-6 flex justify-between ">
-            <Link to='/' className='flex gap-2 items-center'>
-                <img src={ico} className='w-5 h-5 ' 
-                alt="logo" />
-                <h4 className="content-center font-bold">MiniTodoApp</h4>
-            </Link>
-            <div className='flex gap-3'>
-                {
-                    theme === 'light' ?
-                        <div className='content-center
-                        cursor-pointer'
-                            onClick={() => handleThemeChange('dark')}>
-                            <Moon size={20} />
-                        </div>
+  const handleToggle = () => {
+    const root = document.documentElement;
+    root.classList.add('theme-transition');
+    setTheme(theme === 'light' ? 'dark' : 'light');
+    window.setTimeout(() => root.classList.remove('theme-transition'), 200);
+  };
 
-                        :
-                        <div className='content-center 
-                        cursor-pointer'
-                            onClick={() => handleThemeChange('light')}>
-                            <Sun />
-                        </div>
-
-                }
-
-                <Setting />
-            </div>
-
-        </div>
-
-
-
-
-    )
+  return (
+    <div className="bg-muted shadow-accent dark:shadow-accent-foreground flex justify-between border-b-2 px-6 py-3">
+      <Link to="/" className="flex items-center gap-2">
+        <img src={ico} className="h-5 w-5" alt="MiniTodoApp logo" />
+        <h4 className="content-center font-bold">MiniTodoApp</h4>
+      </Link>
+      <div className="flex items-center gap-3">
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={label}
+          aria-pressed={theme === 'dark'}
+          onClick={handleToggle}
+        >
+          {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
+        </Button>
+        <Setting />
+      </div>
+    </div>
+  );
 }

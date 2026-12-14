@@ -1,17 +1,18 @@
-import { ListTasksInterface } from '@/components/listTasksInterface.tsx'
-import { TooltipProvider } from "@/components/ui/tooltip"
-import { Route, Routes, BrowserRouter, Navigate } from 'react-router-dom'
-
+import { ListTasksInterface } from '@/components/listTasksInterface';
+import { TooltipProvider } from '@/components/ui/tooltip';
+import { Route, Routes, BrowserRouter, Navigate } from 'react-router-dom';
 
 function App() {
-  return <BrowserRouter>
-  <Routes>
-  <Route path='/' element={ <TooltipProvider> 
-    <ListTasksInterface />
-  </TooltipProvider>}  />
-  <Route path='*' element={<Navigate to={'/'} replace />} />
-  </Routes>
-</BrowserRouter>
+  return (
+    <BrowserRouter>
+      <TooltipProvider>
+        <Routes>
+          <Route path="/" element={<ListTasksInterface />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </TooltipProvider>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
